@@ -1,7 +1,7 @@
 {
   "name": "astra-dsh-credentials-local",
   "description": "File-backed credentials provider ($DSH_HOME/.env under the live process environment) for the Astra Harness",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -50,7 +50,8 @@
   "dependencies": {
     "chokidar": "5.0.0",
     "@deepseek-ai/schemastery": "3.19.0",
-    "yaml": "^2.9.0"
+    "yaml": "^2.9.0",
+    "@astra-lab-group/astra-dsh-vault": "0.1.0-alpha.1"
   },
   "devDependencies": {
     "@deepseek-ai/dsh-atomic-write": "0.2.2-rc.3",

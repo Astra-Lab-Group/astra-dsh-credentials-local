@@ -530,6 +530,29 @@ function maskCredential(value: string): string {
 /** File-backed credentials provider (`$DSH_HOME/.credentials.yaml`). */
 export class LocalCredentialSource {
 
+  /**
+   * The vault-backend id this source registers under. The same object answers
+   * the credential seam's own interface and the vault contract, so a
+   * deployment that stores credentials in this file can hand the same store to
+   * the harness keyring without a second implementation.
+   */
+  readonly id = 'local'
+
+  /**
+   * What this store can serve as a vault backend. It reads, writes and lists;
+   * it has no attachments, TOTP or passkeys, because the document carries
+   * plain reference/value pairs.
+   */
+  readonly capabilities = {
+    operations: ['read', 'write', 'list'] as const,
+    attributes: true,
+    usernamePassword: true,
+    attachments: false,
+    totp: false,
+    passkey: false,
+    bulkList: true,
+  }
+
   private readonly spec: ResolvedSpec
   private readonly launchEnvironment: () => LaunchEnvironmentLike
   private readonly logger: LoggerLike
@@ -680,6 +703,21 @@ export class LocalCredentialSource {
   async unset(ref: CredentialRef): Promise<void> {
     await this.write(ref, undefined)
   }
+
+  /**
+   * Vault-backend init: the launch environment is the source this store reads
+   * through, so there is nothing to open beyond what the owning provider
+   * already did.
+   */
+  async init(_options: Record<string, unknown> = {}): Promise<void> {}
+
+  /** Every reference the document currently stores — the vault's `list`. */
+  async list(): Promise<readonly string[]> {
+    return [...this.values.keys()].sort()
+  }
+
+  /** Vault-backend close: the owning provider owns the watcher's lifetime. */
+  async close(): Promise<void> {}
 
   readRecord(key: CredentialKey): Promise<CredentialRecord | undefined> {
     return Promise.resolve(this.records.get(key))

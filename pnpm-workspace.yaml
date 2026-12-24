@@ -4,4 +4,4 @@
 allowBuilds:
   esbuild: true
 
-minimumReleaseAgeExclude: [ astra-dsh-credentials@0.1.0-alpha.2 ]
+minimumReleaseAgeExclude: [ astra-dsh-credentials@0.1.0-alpha.2, '@astra-lab-group/astra-dsh-vault@0.1.0-alpha.1' ]
